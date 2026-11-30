@@ -268,26 +268,25 @@ import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 
 const app = express();
+
 const PORT = process.env.PORT || 4000;
-const SYNC_SECRET = process.env.SYNC_SECRET || 'bistropulse-sync-secret';
-const OWNER_PIN = process.env.OWNER_PIN || '1234';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const publicDir = path.join(__dirname, 'public');
 
-console.log('Public directory:', publicDir);
-console.log('Overview exists:', fs.existsSync(
-  path.join(publicDir, 'overview.html')
-));
+// Middleware
+app.use(cors());
+app.use(express.json({ limit: '5mb' }));
+
+// Static frontend
 app.use(express.static(publicDir));
 
+// Admin dashboard
 app.get('/admin', (_req, res) => {
   res.sendFile(path.join(publicDir, 'overview.html'));
 });
-app.use(cors());
-app.use(express.json({ limit: '5mb' }));
 
 const rawKeyPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH || './serviceAccountKey.json';
 const resolvedKeyPath = path.resolve(process.cwd(), rawKeyPath);
