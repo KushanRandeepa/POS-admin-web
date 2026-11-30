@@ -4,6 +4,7 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
+    "dev": "netlify dev",
     "start": "node server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
@@ -15,6 +16,10 @@
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
-    "firebase-admin": "^14.5.1"
+    "firebase-admin": "^14.5.1",
+    "serverless-http": "^4.0.0"
+  },
+   "devDependencies": {
+    "netlify-cli": "^23.0.0"
   }
 }
