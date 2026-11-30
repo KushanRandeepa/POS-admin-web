@@ -273,7 +273,7 @@ const PORT = process.env.PORT || 4000;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
+const OWNER_PIN = process.env.OWNER_PIN || '1234';
 const publicDir = path.join(__dirname, 'public');
 
 // Middleware
