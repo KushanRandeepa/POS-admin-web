@@ -1,5 +1,5 @@
 
-    const API_BASE_URL = 'https://localhost:4000';
+    const API_BASE_URL = 'http://localhost:4000';
     
     let timer = null;
     function fmt(n) { return n != null ? 'Rs ' + Number(n).toFixed(2) : '—'; }
