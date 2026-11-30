@@ -272,9 +272,13 @@ const SYNC_SECRET = process.env.SYNC_SECRET || 'bistropulse-sync-secret';
 const OWNER_PIN = process.env.OWNER_PIN || '1234';
 const publicDir = path.resolve(process.cwd(), 'public');
 
+app.use(express.static(publicDir));
+
+app.get('/admin', (_req, res) => {
+  res.sendFile(path.join(publicDir, 'overview.html'));
+});
 app.use(cors());
 app.use(express.json({ limit: '5mb' }));
-app.use(express.static(publicDir));
 
 const rawKeyPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH || './serviceAccountKey.json';
 const resolvedKeyPath = path.resolve(process.cwd(), rawKeyPath);
