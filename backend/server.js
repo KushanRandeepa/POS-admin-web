@@ -263,6 +263,7 @@ import express from 'express';
 import cors from 'cors';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { initializeApp, cert, getApps } from 'firebase-admin/app';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
 
@@ -270,8 +271,16 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 const SYNC_SECRET = process.env.SYNC_SECRET || 'bistropulse-sync-secret';
 const OWNER_PIN = process.env.OWNER_PIN || '1234';
-const publicDir = path.resolve(process.cwd(), 'public');
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const publicDir = path.join(__dirname, 'public');
+
+console.log('Public directory:', publicDir);
+console.log('Overview exists:', fs.existsSync(
+  path.join(publicDir, 'overview.html')
+));
 app.use(express.static(publicDir));
 
 app.get('/admin', (_req, res) => {
