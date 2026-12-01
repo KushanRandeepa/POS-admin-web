@@ -1,5 +1,5 @@
 
-    const API_BASE_URL = 'https://6b0e5338916c3eed3f48a7ba--pos-admin-web1.netlify.app/';
+    const API_BASE_URL = 'https://6b0e5338916c3eed3f48a7ba--pos-admin-web1.netlify.app';
     //  'http://localhost:4000';
     
     let timer = null;
