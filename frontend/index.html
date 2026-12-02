@@ -1,65 +1,43 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BistroPulse — Admin Overview</title>
-  <link rel="stylesheet" href="style.css">
+  <title>Overview — BistroPulse</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div id="auth-view" class="card auth-box">
-    <h2>BistroPulse Admin Overview</h2>
-    <p style="color:var(--muted);font-size:14px">Enter Owner PIN to monitor live restaurant data</p>
-    <input type="password" id="pin-input" placeholder="Owner PIN" onkeydown="if(event.key==='Enter')login()" />
-    <button onclick="login()">Open Overview</button>
-    <p id="auth-err" style="color:var(--danger);font-size:13px"></p>
+  <div class="app">
+    <main class="main">
+      <header class="page-head">
+        <div class="brand-head">
+          <div class="logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12h4l3-8 4 16 3-8h4" />
+            </svg>
+          </div>
+          <div>
+            <h1>BistroPulse — Overview</h1>
+            <p>Sales performance &amp; live order activity</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <div class="segmented" id="ranges"></div>
+          <button class="btn btn-soft" id="toggle-live-btn">Live Feed &amp; Menu</button>
+          <button class="btn btn-primary" id="export-csv-btn">Export Report (CSV)</button>
+        </div>
+      </header>
+      <div class="page-body">
+        <div class="page-container" id="content"></div>
+      </div>
+    </main>
   </div>
-
-  <div id="app-view" class="container" style="display:none">
-    <header>
-      <div>
-        <h2 style="margin:0">BistroPulse — Live Overview</h2>
-        <span id="last-updated" style="color:var(--muted);font-size:13px">Loading...</span>
-      </div>
-      <div style="display:flex;gap:10px">
-        <button style="width:auto;padding:8px 16px;background:#10b981;color:#052e16" onclick="fetchOverview()">Refresh</button>
-        <button style="width:auto;padding:8px 16px;background:#334155;color:#fff" onclick="logout()">Lock</button>
-      </div>
-    </header>
-
-    <div class="grid-3">
-      <div class="card"><div class="kpi-label">Today's Revenue</div><div class="kpi-val" id="kpi-rev">Rs 0.00</div></div>
-      <div class="card"><div class="kpi-label">Today's Orders</div><div class="kpi-val" id="kpi-orders">0</div></div>
-      <div class="card"><div class="kpi-label">Active Orders</div><div class="kpi-val" id="kpi-active" style="color:var(--warn)">0</div></div>
-    </div>
-
-    <div class="grid-2">
-      <div class="card">
-        <h3 style="margin-top:0">Recent Orders</h3>
-        <table>
-          <thead><tr><th>Order #</th><th>Type</th><th>Items</th><th>Payment</th><th>Total</th><th>Status</th></tr></thead>
-          <tbody id="orders-body"></tbody>
-        </table>
-      </div>
-      <div class="card">
-        <h3 style="margin-top:0">Top Dishes Today</h3>
-        <table>
-          <thead><tr><th>Dish</th><th>Qty</th><th>Sales</th></tr></thead>
-          <tbody id="top-body"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3 style="margin-top:0">Menu & Stock Overview</h3>
-      <table>
-        <thead><tr><th>Item</th><th>Category</th><th>Standard</th><th>Medium</th><th>Large</th><th>Status</th></tr></thead>
-        <tbody id="menu-body"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <script src="index.js">
-  </script>
+  <div id="modal-root"></div>
+  <script src="./index.js"></script>
 </body>
 </html>
